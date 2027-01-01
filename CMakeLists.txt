@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.20)
+project(naval_combat VERSION 0.1.0 LANGUAGES CXX)
+
+option(NAVAL_BUILD_PC "Build the OpenGL PC application" ON)
+option(NAVAL_BUILD_TESTS "Build the test suite" ON)
+
+add_library(naval_core src/naval.cpp)
+target_include_directories(naval_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(naval_core PUBLIC cxx_std_20)
+
+if(NAVAL_BUILD_PC)
+  find_package(OpenGL QUIET)
+  find_package(glfw3 QUIET)
+  if(OpenGL_FOUND AND glfw3_FOUND)
+    add_executable(naval_pc pc/main.cpp)
+    target_link_libraries(naval_pc PRIVATE naval_core OpenGL::GL glfw)
+  else()
+    message(WARNING "OpenGL or GLFW3 was not found; naval_pc will not be built")
+  endif()
+endif()
+
+if(NAVAL_BUILD_TESTS)
+  enable_testing()
+  add_executable(naval_tests tests/smoke_tests.cpp)
+  target_link_libraries(naval_tests PRIVATE naval_core)
+  add_test(NAME naval_smoke COMMAND naval_tests)
+endif()
