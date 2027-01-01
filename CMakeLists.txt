@@ -4,7 +4,7 @@ project(naval_combat VERSION 0.1.0 LANGUAGES CXX)
 option(NAVAL_BUILD_PC "Build the OpenGL PC application" ON)
 option(NAVAL_BUILD_TESTS "Build the test suite" ON)
 
-add_library(naval_core src/naval.cpp)
+add_library(naval_core src/naval.cpp src/environment.cpp src/world.cpp)
 target_include_directories(naval_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_features(naval_core PUBLIC cxx_std_20)
 
@@ -24,4 +24,8 @@ if(NAVAL_BUILD_TESTS)
   add_executable(naval_tests tests/smoke_tests.cpp)
   target_link_libraries(naval_tests PRIVATE naval_core)
   add_test(NAME naval_smoke COMMAND naval_tests)
+
+  add_executable(naval_physics_tests tests/physics_tests.cpp)
+  target_link_libraries(naval_physics_tests PRIVATE naval_core)
+  add_test(NAME naval_physics COMMAND naval_physics_tests)
 endif()
