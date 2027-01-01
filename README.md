@@ -1,14 +1,23 @@
 # Naval Combat
 
-Jeu de combat naval en arène pour jusqu'à quatre joueurs, avec une simulation déterministe et un rendu PC en C++20/OpenGL.
+Prototype de jeu de combat naval en arène, écrit en C++20 avec un cœur de simulation indépendant du rendu PC OpenGL.
 
-## État du projet
+## Prototype actuel
 
-Le dépôt contient le socle initial. Le prototype navale reprendra les principes du moteur beach-volley fourni dans la conversation : pas de simulation fixe, mathématiques déterministes, vent et traînée, rollback et rendu de l'eau.
+- simulation à pas fixe de 240 Hz ;
+- vent avec rafales, courants variables et houle procédurale ;
+- quatre navires avec flottabilité, traînée hydrodynamique, roulis et recul des canons ;
+- projectiles soumis à la gravité, au vent et à la traînée aérodynamique ;
+- débris transportés par les courants et la houle ;
+- événements de tir, impact et splash ;
+- rendu OpenGL de la mer, des coques, des projectiles et des débris ;
+- tests de rejeu déterministe et de physique.
+
+La partie multijoueur en ligne et le rollback réseau ne sont pas encore implémentés. Le prototype PC contrôle un navire au clavier et trois autres navires sont pilotés par une IA simple. Le rejeu est vérifié sur une même build ; la certification du déterminisme entre compilateurs et systèmes reste à faire.
 
 ## Compilation
 
-Prérequis pour l'application PC : CMake 3.20 ou supérieur, un compilateur C++20, OpenGL 3.3 et GLFW3.
+Prérequis pour l'application PC : CMake 3.20 ou supérieur, un compilateur C++20, OpenGL 2.1 et GLFW3.
 
 ```sh
 cmake -S . -B build
@@ -26,10 +35,19 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-## Organisation prévue
+## Commandes PC
 
-- `include/naval/` et `src/` : simulation déterministe, environnement marin, navires, projectiles et débris.
-- `pc/` : application OpenGL et interface de jeu.
-- `tests/` : tests unitaires, déterminisme et rollback.
+- `W` / `S` : avance ou marche arrière.
+- `A` / `D` : barre de gouvernail.
+- `Espace` : tir du canon.
+- Flèches : orientation de la caméra.
+- `+` / `-` : zoom.
+- `Échap` : quitter.
 
-La branche `main` contient le socle d'initialisation. Le développement du prototype se fait sur une branche de travail dédiée.
+## Organisation
+
+- `include/naval/` et `src/` : mathématiques, environnement marin, simulation des navires, projectiles et débris.
+- `pc/` : application OpenGL et commandes.
+- `tests/` : test de fumée et tests de physique.
+
+La branche `main` contient le socle d'initialisation. Le prototype est développé sur la branche `vibe/naval-combat-9d4915`.
